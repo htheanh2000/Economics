@@ -280,7 +280,7 @@ function Scene1_Breakeven({ start, end }) {
         const highlight = phase === 'breakeven' ? 'breakeven' : phase === 'shutdown' ? 'shutdown' : null;
 
         const introP = Easing.easeOutCubic(clamp(localTime / 0.8, 0, 1));
-        const exitP = localTime > dur - 0.5 ? 1 - (localTime - (dur - 0.5)) / 0.5 : 1;
+        const exitP = 1;
 
         return (
           <div style={{ position: 'absolute', inset: 0, opacity: exitP }}>
@@ -298,13 +298,13 @@ function Scene1_Breakeven({ start, end }) {
               </div>
             </div>
 
-            {/* Chart */}
-            <div style={{ position: 'absolute', top: 360, left: 60 }}>
-              <CostChart p={clamp((localTime - 1.5) / (dur - 1.5), 0, 1) * 1.0} highlight={highlight} />
+            {/* Chart — right column */}
+            <div style={{ position: 'absolute', top: 320, right: 60 }}>
+              <CostChart p={clamp((localTime - 2.5) / (dur - 2.5), 0, 1) * 1.0} highlight={highlight} />
             </div>
 
-            {/* Side panel: definitions, changes by phase */}
-            <SidePanel phase={phase} localTime={localTime} />
+            {/* Side panel (concept) — left column, below title */}
+            <SidePanel phase={phase} localTime={localTime} side="left" />
           </div>
         );
       }}
@@ -312,7 +312,7 @@ function Scene1_Breakeven({ start, end }) {
   );
 }
 
-function SidePanel({ phase, localTime }) {
+function SidePanel({ phase, localTime, side = 'right' }) {
   const defs = {
     curves: {
       head: 'The cost stack.',
@@ -356,7 +356,8 @@ function SidePanel({ phase, localTime }) {
 
   return (
     <div style={{
-      position: 'absolute', top: 340, right: 60, width: 600,
+      position: 'absolute', top: 340,
+      [side]: 60, width: 760,
       padding: '44px 48px', background: 'rgba(0,0,0,0.02)',
       borderLeft: `3px solid ${INK}`,
     }}>
@@ -478,7 +479,7 @@ function Scene2_Structures({ start, end }) {
     <Sprite start={start} end={end}>
       {({ localTime }) => {
         const introP = Easing.easeOutCubic(clamp(localTime / 0.8, 0, 1));
-        const exitP = localTime > dur - 0.5 ? 1 - (localTime - (dur - 0.5)) / 0.5 : 1;
+        const exitP = 1;
 
         // Stagger the four clusters
         const tiles = [
@@ -673,7 +674,7 @@ function Scene3_Monopolistic({ start, end }) {
     <Sprite start={start} end={end}>
       {({ localTime }) => {
         const introP = Easing.easeOutCubic(clamp(localTime / 0.8, 0, 1));
-        const exitP = localTime > dur - 0.5 ? 1 - (localTime - (dur - 0.5)) / 0.5 : 1;
+        const exitP = 1;
 
         // Phases:
         // 0-4s: diagram reveal + profit rect (short run)
@@ -857,7 +858,7 @@ function Scene4_Oligopoly({ start, end }) {
     <Sprite start={start} end={end}>
       {({ localTime }) => {
         const introP = Easing.easeOutCubic(clamp(localTime / 0.8, 0, 1));
-        const exitP = localTime > dur - 0.5 ? 1 - (localTime - (dur - 0.5)) / 0.5 : 1;
+        const exitP = 1;
         const chartP = clamp((localTime - 1.0) / 4, 0, 1);
         const stratP = clamp((localTime - 5.5) / 1.2, 0, 1);
 
@@ -977,7 +978,7 @@ function Scene5_Concentration({ start, end }) {
     <Sprite start={start} end={end}>
       {({ localTime }) => {
         const introP = Easing.easeOutCubic(clamp(localTime / 0.8, 0, 1));
-        const exitP = localTime > dur - 0.5 ? 1 - (localTime - (dur - 0.5)) / 0.5 : 1;
+        const exitP = 1;
 
         // Three scenarios morph in sequence: dispersed → moderate → concentrated
         const stage =
@@ -1116,7 +1117,7 @@ function SceneOutro({ start, end }) {
     <Sprite start={start} end={end}>
       {({ localTime }) => {
         const p = Easing.easeOutCubic(clamp(localTime / 1.2, 0, 1));
-        const fade = localTime > dur - 0.5 ? 1 - (localTime - (dur - 0.5)) / 0.5 : 1;
+        const fade = 1;
         return (
           <div style={{ position: 'absolute', inset: 0, opacity: fade, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
             <div style={{
