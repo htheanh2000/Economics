@@ -22,22 +22,11 @@ jobs:
           script_stop: true
           script: |
             set -e
-            echo "[1/5] pull"
             cd /srv/economics
             git fetch --all --quiet
             git reset --hard origin/main
-            echo "[2/5] traefik config"
             cp deploy/traefik-economics.yml /srv/traefik/data/dynamic/economics.yml
-            echo "[3/5] detect compose/nginx changes"
-            CHANGED=$(git diff --name-only 'HEAD@{1}' HEAD 2>/dev/null || echo "")
-            echo "changed files: [$CHANGED]"
-            echo "[4/5] up"
-            if printf '%s\n' "$CHANGED" | grep -qE '^(docker-compose\.yml|deploy/nginx\.conf)$'; then
-              docker compose up -d --force-recreate
-            else
-              docker compose up -d
-            fi
-            echo "[5/5] ps"
+            docker compose up -d
             docker compose ps
 
       - name: Smoke test
