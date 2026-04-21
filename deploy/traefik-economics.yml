@@ -1,0 +1,32 @@
+http:
+  routers:
+    economics:
+      rule: "Host(`economics.huynhtheanh.com`)"
+      entryPoints:
+        - websecure
+      service: economics
+      tls:
+        certResolver: letsencrypt
+
+    economics-www:
+      rule: "Host(`www.economics.huynhtheanh.com`)"
+      entryPoints:
+        - websecure
+      service: economics
+      tls:
+        certResolver: letsencrypt
+      middlewares:
+        - economics-www-redirect
+
+  services:
+    economics:
+      loadBalancer:
+        servers:
+          - url: "http://economics:80"
+
+  middlewares:
+    economics-www-redirect:
+      redirectRegex:
+        regex: "^https://www\\.economics\\.huynhtheanh\\.com/(.*)"
+        replacement: "https://economics.huynhtheanh.com/${1}"
+        permanent: true

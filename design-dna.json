@@ -1,0 +1,249 @@
+{
+  "$schema": "https://design-dna.dev/schema/v1.json",
+  "meta": {
+    "name": "Economics Deck",
+    "version": "0.1.0",
+    "author": "htheanh2000",
+    "description": "Editorial-diagrammatic style for teaching economics via animated slide decks. Mono-ink on paper, textbook-feel, SVG-first motion."
+  },
+
+  "_comment_a": "════════════════════ 1. DESIGN SYSTEM — hard tokens ════════════════════",
+  "designSystem": {
+    "canvas": {
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "noteOnScale": "deck-stage handles uniform transform:scale() to fit viewport; authors design at 1:1 inside these bounds"
+    },
+
+    "color": {
+      "ink": "#0a0a0a",
+      "paper": "#f4f2ec",
+      "gray90": "#1a1a1a",
+      "gray60": "#666666",
+      "gray40": "#999999",
+      "gray20": "#cfcdc6",
+      "gray10": "#e6e3db",
+      "_usage": {
+        "ink": "primary text, bold lines, active highlights",
+        "paper": "page background — cream, not pure white, to read as 'printed textbook'",
+        "gray60": "secondary text, chrome labels, value text in concept cards",
+        "gray40": "footer chrome, step-indicator trailing state",
+        "gray20": "dividers between lesson rows",
+        "gray10": "inactive progress bar track"
+      }
+    },
+
+    "typography": {
+      "families": {
+        "display": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+      },
+      "scale": {
+        "hero": { "size": 96, "weight": 700, "tracking": "-0.02em", "lineHeight": 1.02, "usage": "title slide main text" },
+        "h1":   { "size": 64, "weight": 700, "tracking": "-0.02em", "lineHeight": 1.02, "usage": "landing page headline" },
+        "h2":   { "size": 48, "weight": 700, "tracking": "-0.02em", "lineHeight": 1.08, "usage": "concept card title, section headlines inside slides" },
+        "h3":   { "size": 34, "weight": 600, "tracking": "-0.01em", "lineHeight": 1.1,  "usage": "slide subtitle" },
+        "body": { "size": 21, "weight": 400, "tracking": "0",       "lineHeight": 1.4,  "usage": "concept card description, prose" },
+        "label":{ "size": 16, "weight": 600, "tracking": "0",       "lineHeight": 1.2,  "usage": "concept keys (ATC, AVC, etc.), family: mono" },
+        "chrome":{"size": 13, "weight": 500, "tracking": "0.18em",  "lineHeight": 1.0,  "usage": "uppercase chapter chrome top/bottom of slide, family: mono" },
+        "micro":{ "size": 11, "weight": 500, "tracking": "0.18em",  "lineHeight": 1.0,  "usage": "CONCEPT eyebrow label, family: mono" }
+      }
+    },
+
+    "spacing": {
+      "slideGutter": 60,
+      "slideInsetTop": 40,
+      "slideInsetBottom": 40,
+      "conceptCardWidth": 600,
+      "conceptCardPadding": "44px 48px",
+      "conceptCardTop": 340,
+      "conceptCardRight": 60,
+      "sectionGapLarge": 96,
+      "sectionGapMid": 48,
+      "sectionGapSmall": 24
+    },
+
+    "borders": {
+      "ruleHairline": { "color": "gray10", "width": 1 },
+      "ruleMedium":   { "color": "gray20", "width": 1 },
+      "accentEdge":   { "color": "ink",    "width": 3, "usage": "left edge of concept card, axis strokes" },
+      "strokeThin":   { "color": "ink",    "width": 1.2, "usage": "svg axes, chart baselines" },
+      "strokeBold":   { "color": "ink",    "width": 1.8, "usage": "featured curve (ATC, MC), stands out from dashed AVC" }
+    },
+
+    "shapes": {
+      "cornerRadius": 0,
+      "_rationale": "Zero radius everywhere. Editorial print look rejects rounded corners."
+    }
+  },
+
+  "_comment_b": "════════════════════ 2. DESIGN STYLE — qualitative feel ════════════════════",
+  "designStyle": {
+    "archetype": "editorial-print-textbook",
+    "keywords": ["diagrammatic", "monochrome", "editorial", "deliberate", "unhurried", "lecture-quality"],
+
+    "inspirations": [
+      "Pelican Books / Penguin Modern covers",
+      "Wardley maps",
+      "Edward Tufte small multiples",
+      "Apple Keynote 'Paper' theme (but more austere)"
+    ],
+
+    "principles": [
+      "One paper color. One ink color. Grays only for hierarchy — never for decoration.",
+      "Mono typeface for technical labels (formulas, axes, keys). Helvetica for prose.",
+      "Every element earns its place. No gradients, no shadows, no accent colors.",
+      "Chrome (chapter label, progress dots) is quiet but always present — orients the viewer.",
+      "Whitespace > density. A slide showing one diagram + one concept card is ideal.",
+      "Typography does the weight lifting. Scale jumps are large (21 → 48 → 96) so hierarchy reads instantly.",
+      "If it could exist on paper, prefer that form. Animation is revelation of a static artifact, not decoration."
+    ],
+
+    "doNot": [
+      "No drop shadows, box-shadows, or blur except where required (e.g., deck-stage overlay — which is ephemeral UI, not content).",
+      "No rounded corners on content.",
+      "No emoji or pictorial icons — use typography or SVG primitives instead.",
+      "No color tints (no warm oranges, no cool blues). Paper + ink + gray only.",
+      "No multi-column body layouts — single column, generous margins."
+    ],
+
+    "chromePattern": {
+      "top": [
+        { "position": "top-left",  "content": "chapter number (e.g., 01 / 05)", "style": "chrome" },
+        { "position": "top-right", "content": "course title (e.g., The Firm · Market Structures)", "style": "chrome" }
+      ],
+      "bottom": [
+        { "position": "bottom-left",  "content": "figure label (e.g., FIG. 1.1 — FIRM COST STRUCTURE)", "style": "micro color:gray40" },
+        { "position": "bottom-right", "content": "variable index (e.g., ATC · AVC · MC · P)",            "style": "micro color:gray40" }
+      ]
+    },
+
+    "conceptCard": {
+      "purpose": "Right-side sidebar that names the concept being illustrated, with a labeled key/definition list.",
+      "structure": [
+        "eyebrow: CONCEPT (mono micro gray60 uppercase)",
+        "head: short declarative phrase ending with period (h2, ink)",
+        "body: 3-5 rows of [mono label] + [helvetica description]"
+      ],
+      "visual": {
+        "position": "top:340 right:60",
+        "width": 600,
+        "padding": "44px 48px",
+        "background": "rgba(0,0,0,0.02)",
+        "borderLeft": "3px solid ink"
+      }
+    }
+  },
+
+  "_comment_c": "════════════════════ 3. VISUAL EFFECTS — motion system ════════════════════",
+  "motion": {
+    "philosophy": "Animation reveals structure, not decoration. Every beat should answer 'what concept appears now?'. No idle motion, no loops.",
+
+    "easingPalette": {
+      "default": "easeInOutCubic",
+      "entrance": "easeOutCubic",
+      "overshoot": "easeOutBack",
+      "elastic": "easeOutElastic",
+      "library": "Popmotion-style hand-rolled — defined in assets/animations.jsx as Easing.*"
+    },
+
+    "primitives": [
+      {
+        "name": "strokeReveal",
+        "tech": "SVG strokeDasharray + strokeDashoffset animated from length→0",
+        "usage": "draw axes, curves, connector lines — primary motion language of the deck",
+        "duration": "1.2-2.0s per curve, easeInOutCubic",
+        "reference": "AnimPath in scenes.jsx:54-60"
+      },
+      {
+        "name": "fadeUp",
+        "tech": "CSS @keyframes econ-fade-up — opacity 0→1 + translateY 10px→0",
+        "usage": "concept card rows, labels, text-heavy content",
+        "duration": "400-500ms ease-out, with per-row stagger 80ms",
+        "reference": "animation: 'econ-fade-up 500ms ease-out ${i*80}ms backwards'"
+      },
+      {
+        "name": "sweepHighlight",
+        "tech": "SVG rect with width animated via useSprite progress",
+        "usage": "price bands, profit regions on supply/demand charts"
+      },
+      {
+        "name": "numericCounter",
+        "tech": "interpolate(from, to, easedProgress) updating a text node",
+        "usage": "P = $12 → $8, Q = 100 → 240 ticks",
+        "note": "never rolling counters — always clean linear interp with rounding"
+      }
+    ],
+
+    "fragmentSystem": {
+      "description": "Each slide declares steps:[t1,t2,...] — Space/→ animates playhead to the next time stop, unveiling the next beat. Only after the final step does navigation proceed to the next slide. Matches reveal.js 'fragments' but drives a continuous timeline rather than discrete CSS states.",
+      "rules": [
+        "Title and outro slides: autoplay:true — cinematic, no manual beats",
+        "Content slides: 2-4 steps, aligned to natural concept boundaries (axes → curves → labels → conclusion)",
+        "Left/PgUp reverses one beat (jumps playhead back — no reverse-animation to avoid 'rewinding' feel)",
+        "At last step, Space falls through to deck-stage → next slide"
+      ],
+      "indicator": "Small bar row bottom-left (StepDots) — 18×2px bars, ink for consumed, gray20 for pending"
+    },
+
+    "noGo": [
+      "No parallax, no 3D rotation, no tilt.",
+      "No particle effects, no confetti, no sparkles.",
+      "No autoplay loops — when a beat completes, it parks.",
+      "No animated backgrounds or gradient shifts."
+    ]
+  },
+
+  "_comment_d": "════════════════════ 4. SLIDE TEMPLATES ════════════════════",
+  "slideTemplates": [
+    {
+      "name": "title",
+      "usage": "Course or chapter title card",
+      "layout": "centered hero text + eyebrow + date stamp",
+      "motion": "autoplay — fade-up ink hero + scale-in chrome"
+    },
+    {
+      "name": "diagram-with-card",
+      "usage": "Standard teaching slide — one SVG diagram on left half, concept card on right",
+      "layout": "left: 60-1200px for diagram, right: concept card per designSystem.spacing",
+      "motion": "strokeReveal for diagram (beats 1-3), fadeUp for card rows (beat last)"
+    },
+    {
+      "name": "comparative-clusters",
+      "usage": "Multi-concept comparison — 4 small diagrams in 2×2 or 1×4 grid",
+      "layout": "equal cells with mono labels below each",
+      "motion": "sequential strokeReveal across cells (~400ms each, easeOutCubic)"
+    },
+    {
+      "name": "concept-strip",
+      "usage": "Summary row of 3-4 concept tiles at bottom of diagram slide",
+      "layout": "grid repeat(4, 1fr) below main content, separated by ink left-border per cell",
+      "motion": "fadeUp with per-tile stagger 100ms"
+    },
+    {
+      "name": "outro",
+      "usage": "End card or hand-off — 'next lesson: ...'",
+      "motion": "autoplay — fade-up text"
+    }
+  ],
+
+  "_comment_e": "════════════════════ 5. REUSE GUIDE ════════════════════",
+  "reuse": {
+    "newLesson": {
+      "location": "<subject>/lesson/<n>/",
+      "files": ["index.html", "scenes.jsx"],
+      "htmlTemplate": "Clone /micro/lesson/1/index.html — only SLIDES array and title should change",
+      "scenesConvention": "Each scene is a function({start, end}) using <Sprite>, <AnimPath>, ChapterChrome, SidePanel from scenes.jsx primitives. Export via Object.assign(window, {...}) at bottom."
+    },
+    "newSubject": {
+      "example": "macro/lesson/1/",
+      "note": "Also update root index.html (landing) with new section-head + lesson link, and add subject to deploy smoke test URLs"
+    },
+    "sharedAssets": {
+      "path": "/assets/",
+      "files": ["deck-stage.js (nav)", "animations.jsx (primitives)", "slide-engine.jsx (bridge)"],
+      "rule": "Never reference /assets files with relative paths from lesson folders — always absolute /assets/* so pretty URLs work regardless of depth"
+    }
+  }
+}

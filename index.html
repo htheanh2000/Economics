@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Economics · Slide Decks</title>
+  <style>
+    :root {
+      --ink: #0a0a0a;
+      --paper: #f4f2ec;
+      --gray-60: #666;
+      --gray-40: #999;
+      --gray-20: #cfcdc6;
+      --gray-10: #e6e3db;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      padding: 80px 60px;
+      font-feature-settings: "ss01" 1;
+    }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    header {
+      max-width: 1100px;
+      border-bottom: 1px solid var(--gray-20);
+      padding-bottom: 24px;
+      margin-bottom: 48px;
+    }
+    .eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray-60);
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      line-height: 1.02;
+    }
+    .lede {
+      font-size: 20px;
+      color: var(--gray-60);
+      max-width: 720px;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .lessons {
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .section-head {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray-60);
+      padding: 32px 0 12px;
+      border-top: 1px solid var(--gray-20);
+    }
+    .lesson {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 24px;
+      align-items: baseline;
+      padding: 20px 0;
+      border-top: 1px solid var(--gray-10);
+      text-decoration: none;
+      color: inherit;
+      transition: background 120ms ease;
+    }
+    .lesson:hover { background: rgba(0, 0, 0, 0.025); }
+    .lesson .num {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 14px;
+      color: var(--gray-40);
+      letter-spacing: 0.08em;
+    }
+    .lesson .title {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .lesson .sub {
+      font-size: 15px;
+      color: var(--gray-60);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+    .lesson .go {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      color: var(--gray-60);
+    }
+    footer {
+      max-width: 1100px;
+      margin-top: 96px;
+      padding-top: 24px;
+      border-top: 1px solid var(--gray-20);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-40);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Economics · Slide Decks</p>
+    <h1>Bài giảng Kinh tế học.</h1>
+    <p class="lede">
+      Slide decks thiết kế editorial, animation diagrammatic. Space/→ để chuyển beat,
+      số 1-9 để nhảy slide, Cmd+P để xuất PDF.
+    </p>
+  </header>
+
+  <main class="lessons">
+    <div class="section-head">Microeconomics</div>
+    <a class="lesson" href="/micro/lesson/1/">
+      <div class="num">01</div>
+      <div>
+        <div class="title">The Firm &amp; Market Structures</div>
+        <div class="sub">Breakeven · Shutdown · Market types · Concentration &amp; scale</div>
+      </div>
+      <div class="go">→</div>
+    </a>
+  </main>
+
+  <footer>
+    <span>economics.huynhtheanh.com</span>
+    <span>v0.1</span>
+  </footer>
+</body>
+</html>

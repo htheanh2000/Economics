@@ -1,0 +1,53 @@
+name: Deploy Economics to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: economics-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH + pull + restart on VPS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+            cd /srv/economics
+            git fetch --all
+            git reset --hard origin/main
+
+            # Idempotent Traefik dynamic config copy
+            cp deploy/traefik-economics.yml /srv/traefik/data/dynamic/economics.yml
+
+            # Nginx picks up volume-mounted files immediately;
+            # force-recreate only if compose or nginx.conf itself changed.
+            if git diff --name-only HEAD@{1} HEAD 2>/dev/null | grep -qE '^(docker-compose\.yml|deploy/nginx\.conf)$'; then
+              docker compose up -d --force-recreate
+            else
+              docker compose up -d
+            fi
+
+            docker compose ps
+
+      - name: Smoke test
+        run: |
+          sleep 8
+          STATUS=$(curl -sk -o /dev/null -w "%{http_code}" https://economics.huynhtheanh.com/)
+          echo "Landing: HTTP $STATUS"
+          [ "$STATUS" = "200" ] || exit 1
+
+          STATUS=$(curl -sk -o /dev/null -w "%{http_code}" https://economics.huynhtheanh.com/micro/lesson/1/)
+          echo "Micro L1: HTTP $STATUS"
+          [ "$STATUS" = "200" ] || exit 1
+
+          echo "Deploy verified"

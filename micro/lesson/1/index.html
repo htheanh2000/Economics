@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Microeconomics · Lesson 1 — The Firm & Market Structures</title>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #0a0a0a; overflow: hidden; }
+
+    /* Keyframe is referenced by scenes.jsx inline animations — must live in global CSS */
+    @keyframes econ-fade-up {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    deck-stage section.slide {
+      background: #f4f2ec;
+      position: relative;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <deck-stage width="1920" height="1080"></deck-stage>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+  <script src="/assets/deck-stage.js"></script>
+  <script type="text/babel" src="/assets/animations.jsx"></script>
+  <script type="text/babel" src="scenes.jsx"></script>
+  <script type="text/babel" src="/assets/slide-engine.jsx"></script>
+
+  <script type="text/babel">
+    // Step configurations — each `steps` entry is a time stop within the slide.
+    // Space/→ animates playhead to the next stop; deck-stage takes over only
+    // after the last stop (or when autoplay:true).
+    //
+    // Rule of thumb: align stops with the Sprite start/end points inside each
+    // scene so each beat unveils a coherent chunk (axes → curves → labels → …)
+    const SLIDES = [
+      { Comp: SceneTitle,           duration: 4,  autoplay: true,
+        label: 'Title' },
+
+      { Comp: Scene1_Breakeven,     duration: 14, steps: [4, 8, 11, 14],
+        label: '01 Breakeven & Shutdown' },
+
+      { Comp: Scene2_Structures,    duration: 12, steps: [4, 8, 12],
+        label: '02 Market Structures' },
+
+      { Comp: Scene3_Monopolistic,  duration: 10, steps: [5, 10],
+        label: '03 Monopolistic Competition' },
+
+      { Comp: Scene4_Oligopoly,     duration: 10, steps: [4, 7, 10],
+        label: '04 Oligopoly' },
+
+      { Comp: Scene5_Concentration, duration: 12, steps: [4, 8, 12],
+        label: '05 Concentration & Scale' },
+
+      { Comp: SceneOutro,           duration: 4,  autoplay: true,
+        label: 'Outro' },
+    ];
+
+    ReactDOM.createRoot(document.querySelector('deck-stage')).render(
+      <DeckApp slides={SLIDES} />
+    );
+  </script>
+</body>
+</html>
